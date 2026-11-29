@@ -40,6 +40,15 @@ class _LoginScreenState extends State<LoginScreen> {
         ..showSnackBar(
           SnackBar(content: Text('Login failed (HTTP ${e.statusCode}).')),
         );
+    } catch (e) {
+      if (!mounted) {
+        return;
+      }
+      ScaffoldMessenger.of(context)
+        ..hideCurrentSnackBar()
+        ..showSnackBar(
+          SnackBar(content: Text('Login error: $e')),
+        );
     } finally {
       if (mounted) {
         setState(() {
