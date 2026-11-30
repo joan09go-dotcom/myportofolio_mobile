@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:myportofolio_mobile/screens/education_form.dart';
+import 'package:myportofolio_mobile/screens/education_list_screen.dart';
 import 'package:myportofolio_mobile/screens/experience_form.dart';
 import 'package:myportofolio_mobile/screens/login_screen.dart';
 import 'package:myportofolio_mobile/screens/menu.dart';
@@ -79,12 +80,31 @@ class LeftDrawer extends StatelessWidget {
               );
             },
           ),
+
+          ListTile(
+            leading: const Icon(Icons.menu_book_outlined),
+            title: const Text('Education List'),
+            onTap: () {
+              final navigator = Navigator.of(context);
+              Navigator.pop(context);
+              navigator.push(
+                MaterialPageRoute(
+                  builder: (context) => const EducationListScreen(),
+                ),
+              );
+            },
+          ),
           ListTile(
             leading: const Icon(Icons.school_outlined),
             title: const Text('Add Education'),
-            onTap: () {
-              Navigator.push(
-                context,
+            onTap: () async {
+              final navigator = Navigator.of(context);
+              Navigator.pop(context);
+              final allowed = await ensureLoggedIn(context);
+              if (!allowed) {
+                return;
+              }
+              navigator.push(
                 MaterialPageRoute(
                   builder: (context) => const EducationFormPage(),
                 ),

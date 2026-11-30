@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:myportofolio_mobile/screens/education_form.dart';
+import 'package:myportofolio_mobile/screens/education_list_screen.dart';
 import 'package:myportofolio_mobile/screens/experience_form.dart';
 import 'package:myportofolio_mobile/screens/login_screen.dart';
 import 'package:myportofolio_mobile/screens/project_form.dart';
@@ -28,6 +29,8 @@ class ItemCard extends StatelessWidget {
       borderRadius: BorderRadius.circular(12),
       child: InkWell(
         onTap: () async {
+          // Ambil navigator & messenger SEBELUM ada `await`, supaya aman
+          // dipakai setelah proses asinkron (login) selesai.
           final navigator = Navigator.of(context);
           final messenger = ScaffoldMessenger.of(context);
 
@@ -54,7 +57,24 @@ class ItemCard extends StatelessWidget {
             navigator.push(
               MaterialPageRoute(builder: (context) => const ProjectFormPage()),
             );
+          } else if (item.name == "Lihat Edukasi") {
+            // [FASE 4] Membaca daftar bersifat PUBLIK: tanpa ensureLoggedIn,
+            // sama seperti "Lihat Proyek".
+            navigator.push(
+              MaterialPageRoute(
+                builder: (context) => const EducationListScreen(),
+              ),
+            );
           } else if (item.name == "Tambah Edukasi") {
+            // [FASE 4] Menulis data BUTUH login. Alurnya:
+            // 1. ensureLoggedIn: sudah login -> langsung true; belum ->
+            //    buka LoginScreen dan tunggu hasilnya.
+            // 2. false (batal login) -> berhenti, form tidak dibuka.
+            // 3. true -> buka form Education.
+            final allowed = await ensureLoggedIn(context);
+            if (!allowed) {
+              return;
+            }
             navigator.push(
               MaterialPageRoute(
                 builder: (context) => const EducationFormPage(),
