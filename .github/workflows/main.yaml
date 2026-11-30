@@ -2,7 +2,7 @@
 
 on:
   push:
-    branches: [main]
+    branches: [main, tugas9]
   pull_request:
 
 concurrency:
