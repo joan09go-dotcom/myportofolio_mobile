@@ -1,43 +1,52 @@
-﻿name: CI
+﻿name: CI/CD
 
 on:
   push:
-    branches: [main, tugas9]
+    branches:
+      - main
+      - tugas9
   pull_request:
-
-concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
+    branches:
+      - main
 
 jobs:
   build:
     uses: VeryGoodOpenSource/very_good_workflows/.github/workflows/flutter_package.yml@v2
     with:
-      setup: dart run build_runner build --delete-conflicting-outputs
-      coverage_excludes: "**/*.g.dart"
+      flutter_version: "3.50.1"
       min_coverage: 0
-      timeout_minutes: 15
+      coverage_excludes: "**/*.g.dart"
+      setup: |
+        dart run build_runner build --delete-conflicting-outputs
 
   build_apk:
     needs: build
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: subosito/flutter-action@v2
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
         with:
-          channel: stable
+          flutter-version: "3.50.1"
+          channel: "stable"
           cache: true
+
       - name: Install dependencies
         run: flutter pub get
-      - name: Generate code
+
+      - name: Run code generation
         run: dart run build_runner build --delete-conflicting-outputs
+
       - name: Build release APK
         run: |
           if [ -n "${{ vars.API_BASE_URL }}" ]; then
-            flutter build apk --release --dart-define=API_BASE_URL=${{ vars.API_BASE_URL }}
+            flutter build apk --release --dart-define=API_BASE_URL=${{ vars.API_BASE_URL }} --android-skip-build-dependency-validation
           else
-            flutter build apk --release
+            flutter build apk --release --android-skip-build-dependency-validation
           fi
+
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:

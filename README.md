@@ -149,36 +149,35 @@ Kita tidak memakai Map<String, dynamic> mentah karena Map rawan salah ketik nama
 SessionAuthentication artinya sesi disimpan di server dan dihubungkan ke browser lewat cookie sessionid, dengan perlindungan CSRF berbasis cookie. Sementara TokenAuthentication adalah token terikat ke user di backend dan dikirim klien lewat header Authorization: Token <key> tanpa bergantung pada cookie browser. Cocok untuk aplikasi mobile Flutter. Flutter memakai TokenAuthentication karena lebih praktis mengirim header token antar-permintaan tanpa cookie browser, sedangkan backend Django tetap mengaktifkan SessionAuthentication agar akses berbasis session tetap berjalan.
 
 ### 4.
-GlobalKey<FormState> berfungsi untuk mengakses state dari widget Form untuk memvalidasi dan mengecek kondisi form; fungsi validator pada tiap field memeriksa kesesuaian isian dari input dan mengembalikan pesan error jika tidak valid (atau null jika valid); sedangkan validate() men-trigger seluruh validator di dalam form saat tombol save ditekan dan mengembalikan true hanya jika semua field lolos validasi. Salah satu contoh isian yang ditolak oleh validasi adalah input kosong atau hanya spasi ("   ") pada field wajib (seperti judul/nama atau kolom wajib yang dicek dengan trim().isEmpty), urutan tanggal/tahun yang tidak sesuai, atau format URL yang tidak valid.
+- Job build (very_good_workflows) berfungsi menjalankan setup (build_runner untuk membuat berkas generated), lalu menjalankan pengecekan kualitas kode (dart format, flutter analyze, dan flutter test) sebagai syarat lolos sebelum build APK. Sementara Job build_apk berjalan setelah build sukses (needs: build), mengambil dependensi, menjalankan build_runner, membangun APK rilis (flutter build apk --release), lalu mengunggah app-release.apk sebagai artifact GitHub Actions.
 
-Memilih jenis input atau papan ketik saja belum cukup karena pengguna tetap bisa memasukkan spasi saja, mengetik/menempelkan teks di luar batas panjang, memilih tanggal/tahun yang urutannya terbalik, atau memasukkan format yang tidak sesuai aturan domain aplikasi.
+- *.g.dart terletak di .gitignore meski CI membutuhkannya karena *.g.dart adalah kode hasil generasi otomatis, jadi menyimpannya di Git hanya menambah diff panjang dan memicu merge conflict saat model berubah. CI maupun developer bisa membuatnya ulang kapan saja lewat build_runner dari kode sumber model.
 
 ---
 
 ## Progress Tugas 9
 
-### 18 November
+### 25 November
 
-* Menambahkan leftDrawer untuk navigasi menu utama 
-* Menambahkan halaman form dan validasi input    
-* Menghubungkan navigasi drawer dan tombol Add Project ke ProjectFormPage - - * Merapikan struktur direktori sesuai Tutorial 09
+* Menyiapkan konfigurasi dasar API, dependensi *code generation* `json_serializable`, serta model awal.
+* Mengimplementasikan klien HTTP `ApiClient` serta pola layar daftar dan detail.
+* Menambahkan mekanisme autentikasi berbasis token, *auth guard*, dan pengiriman data terautentikasi.
+* Menambahkan workflow GitHub Actions awal untuk *build/test* dan pembuatan artefak APK.
+* Menyesuaikan aturan *static analysis* agar selaras dengan CI.
 
 ### 22 November
 
-* Menambahkan form untuk Education Section lengkap dengan validasi dan dialog    
-* Menambahkan opsi Add Education di drawer dan menghubungkannya ke Education Form    
-* Membuat widget View Education & Add Education dan menghubungkannya ke Education Form 
-
-### 23 November
-
-* Menambahkan form untuk Experience Section dengan validasi dan dialog ringkasan 
-* Menambahkan opsi Add Experience di drawer dan menghubungkannya ke         Experience Form 
-* Membuat widget View Experience dan Add Experience serta menghubungkannya ke Experience Form
-
+* Membuat model data `Education` untuk memetakan respons JSON `/api/v1/education/` dan mendukung generasi kode `*.g.dart`.
+* Menambahkan fungsi pengambilan daftar *education* (`GET` publik) dan pembuatan entri baru (`POST` ber-token) pada `ApiClient`.
+* Membuat `EducationListScreen` dengan `FutureBuilder` dan `RefreshIndicator` serta `EducationDetailScreen` untuk menampilkan rincian tiap entri.
+* Menghubungkan akses daftar dan form *education* pada navigasi (`LeftDrawer` / menu) serta melindungi tambah data dengan `ensureLoggedIn`.
+* Menyempurnakan validasi input *form* *education* dan penanganan respons error dari *server*.
+* Merapikan alur *form* terautentikasi, navigasi daftar, serta pembersihan sesi dan login ulang saat menerima status `401`.
+* Memperbaiki konfigurasi dan indentasi workflow CI/CD GitHub Actions agar *pipeline* berjalan lancar.
 ---
 
-## AI Disclosure Tugas 8
+## AI Disclosure Tugas 9
 
-### Saya menggunakan Gemini untuk membuatkan roadmap dan workflow pengerjaan tugas 8. (Link : https://share.gemini.google/Sm4oso8dN17m)
+### Saya menggunakan Gemini untuk membuatkan roadmap dan workflow pengerjaan tugas 9, serta membantu memahami capaian target tugas.
 
 ---
