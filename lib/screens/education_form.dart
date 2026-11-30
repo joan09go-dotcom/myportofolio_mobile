@@ -17,13 +17,12 @@ class EducationFormPage extends StatefulWidget {
 class _EducationFormPageState extends State<EducationFormPage> {
   final _formKey = GlobalKey<FormState>();
 
-  
-  String _institution = "";
-  String _degree = "S1 (Sarjana)";
-  String _faculty = "";
-  String _location = ""; 
-  String _startYearInput = "";
-  String _endYearInput = "";
+  String _institution = '';
+  String _degree = 'S1 (Sarjana)';
+  String _faculty = '';
+  String _location = '';
+  String _startYearInput = '';
+  String _endYearInput = '';
 
   bool _isSubmitting = false;
 
@@ -36,44 +35,42 @@ class _EducationFormPageState extends State<EducationFormPage> {
     'Sertifikasi / Kursus',
   ];
 
-
   String? _validateRequiredText(String? value, String label, int maxLength) {
-    final trimmed = value?.trim() ?? "";
+    final trimmed = value?.trim() ?? '';
     if (trimmed.isEmpty) {
-      return "$label tidak boleh kosong!";
+      return '$label tidak boleh kosong!';
     }
     if (trimmed.length > maxLength) {
-      return "$label maksimal $maxLength karakter!";
+      return '$label maksimal $maxLength karakter!';
     }
     return null;
   }
 
   String? _validateOptionalText(String? value, String label, int maxLength) {
-    final trimmed = value?.trim() ?? "";
+    final trimmed = value?.trim() ?? '';
     if (trimmed.length > maxLength) {
-      return "$label maksimal $maxLength karakter!";
+      return '$label maksimal $maxLength karakter!';
     }
     return null;
   }
 
   String? _validateYear(String? value, String label, {bool isEndYear = false}) {
-    final trimmed = value?.trim() ?? "";
+    final trimmed = value?.trim() ?? '';
     if (trimmed.isEmpty) {
-      return isEndYear ? null : "$label tidak boleh kosong!";
+      return isEndYear ? null : '$label tidak boleh kosong!';
     }
     final year = int.tryParse(trimmed);
     if (year == null || trimmed.length != 4 || year < 1950 || year > 2100) {
-      return "Masukkan $label valid (4 digit, 1950-2100)!";
+      return 'Masukkan $label valid (4 digit, 1950-2100)!';
     }
     if (isEndYear) {
       final startYear = int.tryParse(_startYearInput.trim());
       if (startYear != null && year < startYear) {
-        return "Tahun selesai tidak boleh lebih awal dari tahun mulai!";
+        return 'Tahun selesai tidak boleh lebih awal dari tahun mulai!';
       }
     }
     return null;
   }
-
 
   Future<void> _submit() async {
     if (!_formKey.currentState!.validate()) {
@@ -81,12 +78,10 @@ class _EducationFormPageState extends State<EducationFormPage> {
     }
 
     final allowed = await ensureLoggedIn(context);
-
     if (!mounted || !allowed) {
       return;
     }
 
-    
     final token = context.read<AuthState>().token;
     if (token == null) {
       return;
@@ -125,7 +120,7 @@ class _EducationFormPageState extends State<EducationFormPage> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Text('ID: ${created.id ?? "-"}'),
+                  Text('ID: ${created.id ?? '-'}'),
                   Text('Institusi: ${created.institution}'),
                   Text('Jenjang: ${created.degree}'),
                   Text('Fakultas/Bidang: ${created.faculty}'),
@@ -160,19 +155,17 @@ class _EducationFormPageState extends State<EducationFormPage> {
           (route) => route.isFirst,
         );
       } else {
-        
         _formKey.currentState!.reset();
         setState(() {
-          _institution = "";
-          _degree = "S1 (Sarjana)";
-          _faculty = "";
-          _location = "";
-          _startYearInput = "";
-          _endYearInput = "";
+          _institution = '';
+          _degree = 'S1 (Sarjana)';
+          _faculty = '';
+          _location = '';
+          _startYearInput = '';
+          _endYearInput = '';
         });
       }
     } on ApiException catch (e) {
-      
       if (!mounted) {
         return;
       }
@@ -182,26 +175,28 @@ class _EducationFormPageState extends State<EducationFormPage> {
           return;
         }
         _showMessage('Sesi berakhir (401). Silakan login ulang.');
-        await ensureLoggedIn(context);
+        final reLoggedIn = await ensureLoggedIn(context);
+        if (!mounted) {
+          return;
+        }
+        if (reLoggedIn) {
+          _showMessage('Login berhasil. Silakan tekan Save kembali.');
+        }
       } else if (e.statusCode == 403) {
-        
         _showMessage(
           'Akun ini tidak punya izin menambah data (hanya superuser).',
         );
       } else if (e.statusCode == 400) {
-        
         _showMessage('Data tidak valid, periksa kembali isian (HTTP 400).');
       } else {
         _showMessage('Gagal menyimpan edukasi (HTTP ${e.statusCode}).');
       }
     } catch (_) {
-    
       if (!mounted) {
         return;
       }
       _showMessage('Tidak dapat terhubung ke server.');
     } finally {
-      // Selalu dijalankan: buka kunci tombol, berhasil maupun gagal.
       if (mounted) {
         setState(() {
           _isSubmitting = false;
@@ -210,16 +205,11 @@ class _EducationFormPageState extends State<EducationFormPage> {
     }
   }
 
-  /// Menampilkan SnackBar, menggantikan yang sedang tampil.
   void _showMessage(String message) {
     ScaffoldMessenger.of(context)
       ..hideCurrentSnackBar()
       ..showSnackBar(SnackBar(content: Text(message)));
   }
-
-  // ---------------------------------------------------------------------------
-  // TAMPILAN
-  // ---------------------------------------------------------------------------
 
   @override
   Widget build(BuildContext context) {
@@ -241,27 +231,27 @@ class _EducationFormPageState extends State<EducationFormPage> {
                 padding: const EdgeInsets.symmetric(vertical: 6.0),
                 child: TextFormField(
                   decoration: InputDecoration(
-                    hintText: "Contoh: Universitas Indonesia",
-                    labelText: "Institusi",
+                    hintText: 'Contoh: Universitas Indonesia',
+                    labelText: 'Institusi',
                     border: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(5.0),
                     ),
                   ),
                   onChanged: (value) => _institution = value,
                   validator: (value) =>
-                      _validateRequiredText(value, "Institusi", 255),
+                      _validateRequiredText(value, 'Institusi', 255),
                 ),
               ),
               Padding(
                 padding: const EdgeInsets.symmetric(vertical: 6.0),
                 child: DropdownButtonFormField<String>(
                   decoration: InputDecoration(
-                    labelText: "Jenjang / Gelar",
+                    labelText: 'Jenjang / Gelar',
                     border: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(5.0),
                     ),
                   ),
-                  initialValue: _degree,
+                  value: _degree,
                   items: _degrees.map((String degree) {
                     return DropdownMenuItem<String>(
                       value: degree,
@@ -281,31 +271,30 @@ class _EducationFormPageState extends State<EducationFormPage> {
                 padding: const EdgeInsets.symmetric(vertical: 6.0),
                 child: TextFormField(
                   decoration: InputDecoration(
-                    hintText: "Contoh: Ilmu Komputer (opsional)",
-                    labelText: "Fakultas / Bidang Studi",
+                    hintText: 'Contoh: Ilmu Komputer (opsional)',
+                    labelText: 'Fakultas / Bidang Studi',
                     border: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(5.0),
                     ),
                   ),
                   onChanged: (value) => _faculty = value,
                   validator: (value) =>
-                      _validateOptionalText(value, "Fakultas", 255),
+                      _validateOptionalText(value, 'Fakultas', 255),
                 ),
               ),
-              // [FASE 5] Field baru: location wajib diisi menurut API.
               Padding(
                 padding: const EdgeInsets.symmetric(vertical: 6.0),
                 child: TextFormField(
                   decoration: InputDecoration(
-                    hintText: "Contoh: Depok, Jawa Barat",
-                    labelText: "Lokasi",
+                    hintText: 'Contoh: Depok, Jawa Barat',
+                    labelText: 'Lokasi',
                     border: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(5.0),
                     ),
                   ),
                   onChanged: (value) => _location = value,
                   validator: (value) =>
-                      _validateRequiredText(value, "Lokasi", 255),
+                      _validateRequiredText(value, 'Lokasi', 255),
                 ),
               ),
               Padding(
@@ -317,15 +306,15 @@ class _EducationFormPageState extends State<EducationFormPage> {
                       child: TextFormField(
                         keyboardType: TextInputType.number,
                         decoration: InputDecoration(
-                          hintText: "YYYY",
-                          labelText: "Tahun Mulai",
+                          hintText: 'YYYY',
+                          labelText: 'Tahun Mulai',
                           border: OutlineInputBorder(
                             borderRadius: BorderRadius.circular(5.0),
                           ),
                         ),
                         onChanged: (value) => _startYearInput = value,
                         validator: (value) =>
-                            _validateYear(value, "Tahun mulai"),
+                            _validateYear(value, 'Tahun mulai'),
                       ),
                     ),
                     const SizedBox(width: 10.0),
@@ -333,8 +322,8 @@ class _EducationFormPageState extends State<EducationFormPage> {
                       child: TextFormField(
                         keyboardType: TextInputType.number,
                         decoration: InputDecoration(
-                          hintText: "YYYY (kosong = berlangsung)",
-                          labelText: "Tahun Selesai",
+                          hintText: 'YYYY (kosong = berlangsung)',
+                          labelText: 'Tahun Selesai',
                           border: OutlineInputBorder(
                             borderRadius: BorderRadius.circular(5.0),
                           ),
@@ -342,7 +331,7 @@ class _EducationFormPageState extends State<EducationFormPage> {
                         onChanged: (value) => _endYearInput = value,
                         validator: (value) => _validateYear(
                           value,
-                          "Tahun selesai",
+                          'Tahun selesai',
                           isEndYear: true,
                         ),
                       ),
@@ -357,7 +346,6 @@ class _EducationFormPageState extends State<EducationFormPage> {
                   style: ButtonStyle(
                     backgroundColor: WidgetStateProperty.all(Colors.indigo),
                   ),
-                  // null = tombol nonaktif selama request berjalan.
                   onPressed: _isSubmitting ? null : _submit,
                   child: _isSubmitting
                       ? const SizedBox(
@@ -369,7 +357,7 @@ class _EducationFormPageState extends State<EducationFormPage> {
                           ),
                         )
                       : const Text(
-                          "Save",
+                          'Save',
                           style: TextStyle(color: Colors.white),
                         ),
                 ),

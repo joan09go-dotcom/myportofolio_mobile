@@ -67,27 +67,24 @@ class LeftDrawer extends StatelessWidget {
             leading: const Icon(Icons.add_circle_outline),
             title: const Text('Add Project'),
             onTap: () async {
-              final navigator = Navigator.of(context);
               Navigator.pop(context);
               final allowed = await ensureLoggedIn(context);
-              if (!allowed) {
+              if (!allowed || !context.mounted) {
                 return;
               }
-              navigator.push(
+              await Navigator.of(context).push(
                 MaterialPageRoute(
                   builder: (context) => const ProjectFormPage(),
                 ),
               );
             },
           ),
-
           ListTile(
             leading: const Icon(Icons.menu_book_outlined),
             title: const Text('Education List'),
             onTap: () {
-              final navigator = Navigator.of(context);
               Navigator.pop(context);
-              navigator.push(
+              Navigator.of(context).push(
                 MaterialPageRoute(
                   builder: (context) => const EducationListScreen(),
                 ),
@@ -98,13 +95,12 @@ class LeftDrawer extends StatelessWidget {
             leading: const Icon(Icons.school_outlined),
             title: const Text('Add Education'),
             onTap: () async {
-              final navigator = Navigator.of(context);
               Navigator.pop(context);
               final allowed = await ensureLoggedIn(context);
-              if (!allowed) {
+              if (!allowed || !context.mounted) {
                 return;
               }
-              navigator.push(
+              await Navigator.of(context).push(
                 MaterialPageRoute(
                   builder: (context) => const EducationFormPage(),
                 ),
@@ -130,8 +126,7 @@ class LeftDrawer extends StatelessWidget {
               title: const Text('Login'),
               onTap: () {
                 Navigator.pop(context);
-                Navigator.push<bool>(
-                  context,
+                Navigator.of(context).push<bool>(
                   MaterialPageRoute<bool>(
                     builder: (context) => const LoginScreen(),
                   ),
@@ -143,9 +138,10 @@ class LeftDrawer extends StatelessWidget {
               leading: const Icon(Icons.logout),
               title: const Text('Logout'),
               onTap: () async {
+                final authState = context.read<AuthState>();
                 final messenger = ScaffoldMessenger.of(context);
                 Navigator.pop(context);
-                await context.read<AuthState>().logout();
+                await authState.logout();
                 messenger
                   ..hideCurrentSnackBar()
                   ..showSnackBar(const SnackBar(content: Text('Logged out.')));

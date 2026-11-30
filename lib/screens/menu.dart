@@ -7,24 +7,23 @@ import 'package:provider/provider.dart';
 class MyHomePage extends StatelessWidget {
   const MyHomePage({super.key});
 
-  final String npm = "2506532580";
-  final String nama = "Jordan Manaksak Hutahaean";
-  final String kelas = "PBP E";
+  final String npm = '2506532580';
+  final String nama = 'Jordan Manaksak Hutahaean';
+  final String kelas = 'PBP E';
 
   @override
   Widget build(BuildContext context) {
     final isLoggedIn = context.watch<AuthState>().isLoggedIn;
 
     final List<ItemHomepage> items = [
-      ItemHomepage("Lihat Proyek", Icons.folder, Colors.indigo.shade600),
-      ItemHomepage("Tambah Proyek", Icons.add_circle, Colors.teal.shade600),
-     
-      ItemHomepage("Lihat Edukasi", Icons.menu_book, Colors.blue.shade700),
-      ItemHomepage("Tambah Edukasi", Icons.school, Colors.deepPurple.shade600),
-      ItemHomepage("Tambah Pengalaman", Icons.work, Colors.orange.shade700),
+      ItemHomepage('Lihat Proyek', Icons.folder, Colors.indigo.shade600),
+      ItemHomepage('Tambah Proyek', Icons.add_circle, Colors.teal.shade600),
+      ItemHomepage('Lihat Edukasi', Icons.menu_book, Colors.blue.shade700),
+      ItemHomepage('Tambah Edukasi', Icons.school, Colors.deepPurple.shade600),
+      ItemHomepage('Tambah Pengalaman', Icons.work, Colors.orange.shade700),
       isLoggedIn
-          ? ItemHomepage("Logout", Icons.logout, Colors.red.shade700)
-          : ItemHomepage("Login", Icons.login, Colors.blueGrey.shade700),
+          ? ItemHomepage('Logout', Icons.logout, Colors.red.shade700)
+          : ItemHomepage('Login', Icons.login, Colors.blueGrey.shade700),
     ];
 
     return Scaffold(

@@ -32,7 +32,6 @@ class Education {
   final String faculty;
   final String location;
   final int startYear;
-
   final int? endYear;
 
   @JsonKey(includeToJson: false, defaultValue: '')

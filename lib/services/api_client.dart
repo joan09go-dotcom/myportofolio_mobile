@@ -5,7 +5,6 @@ import 'package:myportofolio_mobile/config.dart';
 import 'package:myportofolio_mobile/models/education.dart';
 import 'package:myportofolio_mobile/models/project.dart';
 
-
 class ApiException implements Exception {
   const ApiException(this.statusCode, this.message);
 
@@ -15,7 +14,6 @@ class ApiException implements Exception {
   @override
   String toString() => 'ApiException($statusCode): $message';
 }
-
 
 class ApiClient {
   ApiClient({http.Client? client, this.baseUrl = apiBaseUrl})
@@ -32,7 +30,8 @@ class ApiClient {
       headers: const {'Accept': 'application/json'},
     );
     _ensureSuccess(response);
-    final decoded = jsonDecode(response.body) as List<dynamic>;
+    final decoded =
+        jsonDecode(utf8.decode(response.bodyBytes)) as List<dynamic>;
     return decoded
         .map((item) => Project.fromJson(item as Map<String, dynamic>))
         .toList();
@@ -52,22 +51,19 @@ class ApiClient {
       body: jsonEncode(project.toJson()),
     );
     _ensureSuccess(response);
-    final decoded = jsonDecode(response.body) as Map<String, dynamic>;
+    final decoded =
+        jsonDecode(utf8.decode(response.bodyBytes)) as Map<String, dynamic>;
     return Project.fromJson(decoded);
   }
-
 
   Future<List<Education>> getEducations() async {
     final response = await _client.get(
       _uri('/api/v1/education/'),
       headers: const {'Accept': 'application/json'},
     );
-
     _ensureSuccess(response);
-
     final decoded =
         jsonDecode(utf8.decode(response.bodyBytes)) as List<dynamic>;
-
     return decoded
         .map((item) => Education.fromJson(item as Map<String, dynamic>))
         .toList();
@@ -81,21 +77,16 @@ class ApiClient {
       _uri('/api/v1/education/'),
       headers: {
         'Accept': 'application/json',
-        // Memberi tahu server bahwa body kita berformat JSON.
         'Content-Type': 'application/json; charset=UTF-8',
         'Authorization': 'Token $token',
       },
       body: jsonEncode(education.toJson()),
     );
-
     _ensureSuccess(response);
-
-    // Respons POST berupa SATU objek (Map), bukan List seperti pada GET.
     final decoded =
         jsonDecode(utf8.decode(response.bodyBytes)) as Map<String, dynamic>;
     return Education.fromJson(decoded);
   }
-
 
   Future<String> obtainToken(String username, String password) async {
     final response = await _client.post(
@@ -107,7 +98,8 @@ class ApiClient {
       body: jsonEncode({'username': username, 'password': password}),
     );
     _ensureSuccess(response);
-    final decoded = jsonDecode(response.body) as Map<String, dynamic>;
+    final decoded =
+        jsonDecode(utf8.decode(response.bodyBytes)) as Map<String, dynamic>;
     return decoded['token'] as String;
   }
 

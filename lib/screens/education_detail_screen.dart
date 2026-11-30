@@ -1,14 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:myportofolio_mobile/models/education.dart';
 
-//Layar detail satu entri Education.
-///
-/// [StatelessWidget] karena hanya MENAMPILKAN data yang diterima lewat
-/// constructor; tidak ada state yang berubah dan tidak ada request baru.
 class EducationDetailScreen extends StatelessWidget {
   const EducationDetailScreen({required this.education, super.key});
 
-  /// Objek yang dikirim dari layar daftar saat item diketuk.
   final Education education;
 
   @override
@@ -19,7 +14,6 @@ class EducationDetailScreen extends StatelessWidget {
         backgroundColor: Colors.indigo,
         foregroundColor: Colors.white,
       ),
-      // SingleChildScrollView: aman di layar kecil / saat teks panjang.
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(16),
         child: Card(
@@ -35,8 +29,6 @@ class EducationDetailScreen extends StatelessWidget {
                   ),
                 ),
                 const Divider(height: 32),
-                // Seluruh field dari entri yang dipilih. Field kosong
-                // ditampilkan sebagai "-" lewat helper _orDash.
                 _DetailRow(label: 'Degree', value: _orDash(education.degree)),
                 _DetailRow(label: 'Faculty', value: _orDash(education.faculty)),
                 _DetailRow(label: 'Location', value: education.location),
@@ -46,10 +38,12 @@ class EducationDetailScreen extends StatelessWidget {
                 ),
                 _DetailRow(
                   label: 'End Year',
-                  // endYear null = masih berjalan.
                   value: education.endYear?.toString() ?? 'Present',
                 ),
-                _DetailRow(label: 'Period', value: _orDash(education.yearDisplay)),
+                _DetailRow(
+                  label: 'Period',
+                  value: _orDash(education.yearDisplay),
+                ),
                 _DetailRow(
                   label: 'Status',
                   value: education.isOngoing ? 'Ongoing' : 'Completed',
@@ -63,12 +57,9 @@ class EducationDetailScreen extends StatelessWidget {
     );
   }
 
-  /// Mengganti string kosong dengan "-".
   static String _orDash(String value) => value.trim().isEmpty ? '-' : value;
 }
 
-/// Satu baris "label: nilai". Dipisah menjadi widget sendiri supaya
-/// tampilan seragam dan kode build() di atas tidak berulang-ulang.
 class _DetailRow extends StatelessWidget {
   const _DetailRow({required this.label, required this.value});
 
@@ -82,7 +73,6 @@ class _DetailRow extends StatelessWidget {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          // Lebar label tetap agar nilai-nilainya rata di satu kolom.
           SizedBox(
             width: 100,
             child: Text(
@@ -93,7 +83,6 @@ class _DetailRow extends StatelessWidget {
               ),
             ),
           ),
-          // Expanded: teks panjang turun ke baris berikutnya, tidak overflow.
           Expanded(child: Text(value)),
         ],
       ),
