@@ -46,9 +46,7 @@ class _LoginScreenState extends State<LoginScreen> {
       }
       ScaffoldMessenger.of(context)
         ..hideCurrentSnackBar()
-        ..showSnackBar(
-          SnackBar(content: Text('Login error: $e')),
-        );
+        ..showSnackBar(SnackBar(content: Text('Login error: $e')));
     } finally {
       if (mounted) {
         setState(() {

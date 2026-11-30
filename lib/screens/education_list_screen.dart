@@ -42,9 +42,7 @@ class _EducationListScreenState extends State<EducationListScreen> {
     }
     final created = await Navigator.push<bool>(
       context,
-      MaterialPageRoute<bool>(
-        builder: (context) => const EducationFormPage(),
-      ),
+      MaterialPageRoute<bool>(builder: (context) => const EducationFormPage()),
     );
     if (created == true && mounted) {
       await _reload();

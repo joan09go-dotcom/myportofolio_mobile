@@ -24,9 +24,8 @@ class EducationDetailScreen extends StatelessWidget {
               children: [
                 Text(
                   education.institution,
-                  style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                    fontWeight: FontWeight.bold,
-                  ),
+                  style: Theme.of(context).textTheme.headlineSmall
+                      ?.copyWith(fontWeight: FontWeight.bold),
                 ),
                 const Divider(height: 32),
                 _DetailRow(label: 'Degree', value: _orDash(education.degree)),

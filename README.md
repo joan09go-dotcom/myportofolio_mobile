@@ -135,3 +135,50 @@ Memilih jenis input atau papan ketik saja belum cukup karena pengguna tetap bisa
 ### Saya menggunakan Gemini untuk membuatkan roadmap dan workflow pengerjaan tugas 8. (Link : https://share.gemini.google/Sm4oso8dN17m)
 
 ---
+
+## Pertanyaan Reflektif Tugas 9
+
+### 1.
+Kita tidak memakai Map<String, dynamic> mentah karena Map rawan salah ketik nama key dan tipe datanya baru ketahuan saat runtime. Kemudian @JsonSerializable(fieldRename: FieldRename.snake) otomatis mengubah camelCase di Dart (misal startYear) menjadi snake_case di JSON Django (start_year). Dan juga, @JsonKey(includeToJson: false) mengecualikan field tertentu (seperti id) saat objek diubah ke JSON untuk dikirim ke server.
+
+### 2.
+- Future di-inisialisasi di initState(), karena build() bisa terpanggil berkali-kali saat rebuild UI (animasi, keyboard muncul, setState) dan juga, menaruh request di build() membuat panggilan API terulang terus. Menaruhnya di initState() membuat request awal jalan sekali saja, lalu di-refresh sengaja (misal lewat RefreshIndicator atau tombol retry)
+- ApiClient sebaiknya melempar ApiException daripada mengembalikan null pada respons HTTP non-2xx karena mengembalikan null menyembunyikan alasan gagal. Sedangkan melempar ApiException membawa kode status dan pesan error, sehingga UI bisa membedakan tindakan, misal 401(hapus sesi & minta login ulang) atau 403(beri tahu tidak punya izin)
+
+### 3.
+SessionAuthentication artinya sesi disimpan di server dan dihubungkan ke browser lewat cookie sessionid, dengan perlindungan CSRF berbasis cookie. Sementara TokenAuthentication adalah token terikat ke user di backend dan dikirim klien lewat header Authorization: Token <key> tanpa bergantung pada cookie browser. Cocok untuk aplikasi mobile Flutter. Flutter memakai TokenAuthentication karena lebih praktis mengirim header token antar-permintaan tanpa cookie browser, sedangkan backend Django tetap mengaktifkan SessionAuthentication agar akses berbasis session tetap berjalan.
+
+### 4.
+GlobalKey<FormState> berfungsi untuk mengakses state dari widget Form untuk memvalidasi dan mengecek kondisi form; fungsi validator pada tiap field memeriksa kesesuaian isian dari input dan mengembalikan pesan error jika tidak valid (atau null jika valid); sedangkan validate() men-trigger seluruh validator di dalam form saat tombol save ditekan dan mengembalikan true hanya jika semua field lolos validasi. Salah satu contoh isian yang ditolak oleh validasi adalah input kosong atau hanya spasi ("   ") pada field wajib (seperti judul/nama atau kolom wajib yang dicek dengan trim().isEmpty), urutan tanggal/tahun yang tidak sesuai, atau format URL yang tidak valid.
+
+Memilih jenis input atau papan ketik saja belum cukup karena pengguna tetap bisa memasukkan spasi saja, mengetik/menempelkan teks di luar batas panjang, memilih tanggal/tahun yang urutannya terbalik, atau memasukkan format yang tidak sesuai aturan domain aplikasi.
+
+---
+
+## Progress Tugas 9
+
+### 18 November
+
+* Menambahkan leftDrawer untuk navigasi menu utama 
+* Menambahkan halaman form dan validasi input    
+* Menghubungkan navigasi drawer dan tombol Add Project ke ProjectFormPage - - * Merapikan struktur direktori sesuai Tutorial 09
+
+### 22 November
+
+* Menambahkan form untuk Education Section lengkap dengan validasi dan dialog    
+* Menambahkan opsi Add Education di drawer dan menghubungkannya ke Education Form    
+* Membuat widget View Education & Add Education dan menghubungkannya ke Education Form 
+
+### 23 November
+
+* Menambahkan form untuk Experience Section dengan validasi dan dialog ringkasan 
+* Menambahkan opsi Add Experience di drawer dan menghubungkannya ke         Experience Form 
+* Membuat widget View Experience dan Add Experience serta menghubungkannya ke Experience Form
+
+---
+
+## AI Disclosure Tugas 8
+
+### Saya menggunakan Gemini untuk membuatkan roadmap dan workflow pengerjaan tugas 8. (Link : https://share.gemini.google/Sm4oso8dN17m)
+
+---

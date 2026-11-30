@@ -19,7 +19,6 @@ class Education {
   factory Education.fromJson(Map<String, dynamic> json) =>
       _$EducationFromJson(json);
 
-
   @JsonKey(includeToJson: false)
   final String? id;
 
